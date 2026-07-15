@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 export function Topbar() {
   return (
     <header className="bg-white/80 backdrop-blur-md sticky top-0 z-10 border-b border-gray-100 px-8 py-4 flex items-center justify-between">

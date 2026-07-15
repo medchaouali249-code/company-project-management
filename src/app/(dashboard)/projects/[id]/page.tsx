@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { 
-  MapPin, Image as ImageIcon, Plus, List, CalendarDays, Calendar, CheckSquare,
-  Clock, Download, Upload, FileText, BarChart2, DollarSign, Folder, File, Info
+  MapPin, Image as ImageIcon, Plus, List, CalendarDays, Calendar,
+  Clock, Download, Upload, FileText, BarChart2, DollarSign, Folder
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -302,7 +302,7 @@ function BudgetTab() {
   );
 }
 
-function BudgetRow({ num, name, budget, actual, remaining, total, diff, isNegative = false }: any) {
+function BudgetRow({ num, name, budget, actual, remaining, total, diff, isNegative = false }: { num: string, name: string, budget: string, actual: string, remaining: string, total: string, diff: string, isNegative?: boolean }) {
   return (
     <tr className="hover:bg-gray-50/50">
       <td className="py-4 px-6 text-gray-500 font-medium">{num}</td>
@@ -374,7 +374,7 @@ function DocumentsTab() {
   );
 }
 
-function DocRow({ name, type, size, date, user }: any) {
+function DocRow({ name, type, size, date, user }: { name: string, type: string, size: string, date: string, user: string }) {
   return (
     <tr className="hover:bg-gray-50/50">
       <td className="py-4 px-6">
