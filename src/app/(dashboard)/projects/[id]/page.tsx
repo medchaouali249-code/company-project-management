@@ -151,36 +151,42 @@ function TrackingTab() {
 
 function PhaseCard({ title, weight, progress, tasks, color, expanded = false }: { title: string, weight: number, progress: number, tasks: string, color: string, expanded?: boolean }) {
   return (
-    <div className="bg-white rounded-xl p-5 border border-gray-100 shadow-sm flex flex-col gap-4">
-      <div className="flex items-center justify-between">
+    <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm flex flex-col">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        
+        {/* Right Side */}
         <div className="flex items-center gap-3">
           <div className={cn("w-3 h-3 rounded", color)}></div>
           <h3 className="font-bold text-gray-900">{title}</h3>
-          <span className="text-xs text-gray-400">الوزن: {weight}%</span>
+          <button className="text-gray-400 hover:text-gray-600">
+            <svg className={cn("w-4 h-4 transition-transform", expanded ? "rotate-180" : "")} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <span className="text-xs text-gray-400 mr-2">الوزن: {weight}%</span>
         </div>
-        <button className="text-gray-400 hover:text-gray-600">
-          <svg className={cn("w-5 h-5 transition-transform", expanded ? "rotate-180" : "")} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-      </div>
-      <div className="flex items-center gap-4 text-sm">
-        <span className="font-bold text-gray-900 w-12">{progress}%</span>
-        <div className="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
-          <div className={cn("h-full", color === 'bg-blue-500' ? 'bg-[#111827]' : 'bg-[#111827]')} style={{ width: `${progress}%` }}></div>
+
+        {/* Left Side */}
+        <div className="flex items-center gap-4 text-sm justify-end">
+          <span className="font-bold text-gray-900 text-xs">{progress}%</span>
+          <div className="w-32 sm:w-48 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+            <div className="h-full bg-gray-400" style={{ width: `${progress}%` }}></div>
+          </div>
+          <span className="text-xs text-gray-500">{tasks}</span>
         </div>
-        <span className="text-gray-500">{tasks}</span>
+
       </div>
+
       {expanded && (
-        <div className="pt-4 border-t border-gray-50 mt-2 space-y-3 pl-8">
-          <div className="flex items-center justify-between">
+        <div className="pt-4 border-t border-gray-50 mt-4 space-y-3">
+          <div className="flex items-center justify-between pr-8">
             <div className="flex items-center gap-3 text-sm">
               <div className="w-5 h-5 rounded bg-green-500 flex items-center justify-center text-white">
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <span className="text-gray-300 line-through">صب القواعد</span>
+              <span className="text-gray-400 line-through">صب القواعد</span>
             </div>
           </div>
         </div>
