@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 
 export default function ProjectsList() {
+  const router = useRouter();
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -18,8 +19,11 @@ export default function ProjectsList() {
           </div>
         </div>
         
+      {/* New Project Button */}
         <div className="self-start">
-          <button className="bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 rounded-xl font-medium text-sm flex items-center gap-2 transition-colors">
+          <button 
+            onClick={() => router.push("/projects/new")}
+            className="bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 rounded-xl font-medium text-sm flex items-center gap-2 transition-colors">
             <Plus className="w-5 h-5" />
             مشروع جديد
           </button>

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { 
-  MapPin, Image as ImageIcon, Plus, List, CalendarDays, Calendar,
-  Clock, Download, Upload, FileText, BarChart2, DollarSign, Folder
+import {
+  MapPin, Image as ImageIcon, Plus, List, CalendarDays, Calendar, CheckSquare,
+  Clock, Download, Upload, FileText, BarChart2, DollarSign, Folder, File, Info
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -44,7 +44,7 @@ export default function ProjectDetails() {
               <div className="text-xs text-gray-400 mb-1">تاريخ البدء</div>
               <div className="font-bold text-gray-900">2024-05-01</div>
             </div>
-            
+
             <div>
               <div className="text-xs text-gray-400 mb-1">المنفذ</div>
               <div className="font-medium text-gray-900">منتهي</div>
@@ -108,12 +108,12 @@ export default function ProjectDetails() {
 
 function Tab({ children, active, onClick }: { children: React.ReactNode, active?: boolean, onClick: () => void }) {
   return (
-    <button 
+    <button
       onClick={onClick}
       className={cn(
         "px-6 py-4 text-sm font-bold border-b-2 transition-colors",
-        active 
-          ? "border-gray-900 text-gray-900" 
+        active
+          ? "border-gray-900 text-gray-900"
           : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
       )}
     >
@@ -134,7 +134,7 @@ function TrackingTab() {
           <button className="px-4 py-1.5 text-sm font-medium flex items-center gap-2 text-gray-500 hover:bg-gray-50 rounded-md"><CalendarDays className="w-4 h-4" /> شهري</button>
           <button className="px-4 py-1.5 text-sm font-medium flex items-center gap-2 text-gray-500 hover:bg-gray-50 rounded-md"><Calendar className="w-4 h-4" /> سنوي</button>
         </div>
-        
+
         <button className="bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 rounded-xl font-medium text-sm flex items-center gap-2 transition-colors">
           <Plus className="w-5 h-5" />
           مرحلة جديدة
@@ -153,7 +153,7 @@ function PhaseCard({ title, weight, progress, tasks, color, expanded = false }: 
   return (
     <div className="bg-white rounded-xl p-4 border border-gray-100 shadow-sm flex flex-col">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        
+
         {/* Right Side */}
         <div className="flex items-center gap-3">
           <div className={cn("w-3 h-3 rounded", color)}></div>
@@ -232,7 +232,7 @@ function TimelineTab() {
                     </div>
                   ) : i === 5 ? (
                     <div className="absolute top-1/2 -translate-y-1/2 right-0 w-[40%] h-4 bg-cyan-400 flex items-center pr-2">
-                       <span className="text-[10px] text-white font-bold"></span>
+                      <span className="text-[10px] text-white font-bold"></span>
                     </div>
                   ) : null}
                 </td>
@@ -302,7 +302,7 @@ function BudgetTab() {
   );
 }
 
-function BudgetRow({ num, name, budget, actual, remaining, total, diff, isNegative = false }: { num: string, name: string, budget: string, actual: string, remaining: string, total: string, diff: string, isNegative?: boolean }) {
+function BudgetRow({ num, name, budget, actual, remaining, total, diff, isNegative = false }: any) {
   return (
     <tr className="hover:bg-gray-50/50">
       <td className="py-4 px-6 text-gray-500 font-medium">{num}</td>
@@ -374,7 +374,7 @@ function DocumentsTab() {
   );
 }
 
-function DocRow({ name, type, size, date, user }: { name: string, type: string, size: string, date: string, user: string }) {
+function DocRow({ name, type, size, date, user }: any) {
   return (
     <tr className="hover:bg-gray-50/50">
       <td className="py-4 px-6">
